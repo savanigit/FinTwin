@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTwin - Your AI Financial Twin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+        }
+        .glass-card {
+            background: rgba(13, 17, 23, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .main-bg {
+            background-image: linear-gradient(120deg, #0d1117 0%, #1f2937 100%);
+        }
+        .pulse-indicator {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .interactive-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+            border-color: rgba(59, 130, 246, 0.5); /* blue-500 */
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-200">
+
+    <div id="app" class="min-h-screen main-bg">
+        <div class="relative max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+
+            <!-- Header -->
+            <header class="flex justify-between items-center mb-8">
+                <div class="flex items-center space-x-3">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">FinTwin</h1>
+                        <p class="text-sm text-gray-400">The last financial app you'll ever need</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div id="notifications-btn" class="relative cursor-pointer">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                         <span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-900"></span>
+                    </div>
+                    <img id="avatar-btn" class="w-10 h-10 rounded-full border-2 border-white cursor-pointer" src="https://placehold.co/100x100/1f2937/FFFFFF?text=F" alt="User Avatar">
+                </div>
+            </header>
+            
+            <!-- Notifications Dropdown -->
+            <div id="notifications-dropdown" class="hidden absolute top-20 right-8 sm:right-16 mt-2 w-80 bg-gray-800 border border-gray-700 rounded-lg shadow-xl z-20">
+                <div class="p-4 border-b border-gray-700">
+                    <h3 class="font-semibold text-white">Notifications</h3>
+                </div>
+                <div class="p-2 max-h-64 overflow-y-auto">
+                    <a href="#" class="block p-3 hover:bg-gray-700 rounded-lg">
+                        <p class="text-sm text-green-400">✅ Savings Goal Met!</p>
+                        <p class="text-xs text-gray-400">You've reached your 'Emergency Fund' goal.</p>
+                    </a>
+                    <a href="#" class="block p-3 hover:bg-gray-700 rounded-lg">
+                        <p class="text-sm text-white">💰 Bill Renegotiated</p>
+                        <p class="text-xs text-gray-400">FinTwin saved you ₹1250 on your internet bill.</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Account Dropdown -->
+            <div id="account-dropdown" class="hidden absolute top-20 right-4 mt-2 w-48 bg-gray-800 border border-gray-700 rounded-lg shadow-xl z-20">
+                <div class="p-2">
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">Profile</a>
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">Settings</a>
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">Logout</a>
+                </div>
+            </div>
+
+
+            <main>
+                <!-- AI Status -->
+                <div class="glass-card rounded-xl p-6 mb-8 text-center shadow-lg">
+                     <div class="flex items-center justify-center mb-2">
+                        <span class="relative flex h-3 w-3 mr-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                        </span>
+                        <h2 class="text-xl font-semibold text-gray-200">FinTwin is actively managing your finances.</h2>
+                    </div>
+                    <p class="text-gray-400">Your Financial Twin is working to save you money and achieve your goals.</p>
+                </div>
+
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-card rounded-xl p-6 shadow-md cursor-pointer interactive-card" data-modal-type="net-worth">
+                        <h3 class="font-medium text-gray-400">Net Worth</h3>
+                        <p class="text-3xl font-bold text-white mt-2">₹63,50,000</p>
+                        <p class="text-sm text-green-400 mt-1">+2.5% this month</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 shadow-md cursor-pointer interactive-card" data-modal-type="savings">
+                        <h3 class="font-medium text-gray-400">Monthly Savings</h3>
+                        <p class="text-3xl font-bold text-white mt-2">₹48,300</p>
+                         <p class="text-sm text-gray-500 mt-1">via autonomous actions</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 shadow-md cursor-pointer interactive-card" data-modal-type="credit">
+                        <h3 class="font-medium text-gray-400">Credit Score</h3>
+                        <p class="text-3xl font-bold text-white mt-2">780</p>
+                        <p class="text-sm text-green-400 mt-1">+15 pts via optimization</p>
+                    </div>
+                </div>
+
+                <!-- Financial Goals -->
+                <div class="glass-card rounded-xl p-6 mb-8 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-200">Financial Goals</h3>
+                    <div id="goals-container" class="space-y-4">
+                        <!-- Goals will be dynamically inserted here -->
+                    </div>
+                </div>
+
+                <!-- What-if Scenario -->
+                <div class="glass-card rounded-xl p-6 mb-8 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-200">"What-If" Scenario</h3>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input id="scenario-input" type="text" class="flex-grow p-3 bg-gray-800 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-400 focus:outline-none text-white placeholder-gray-500" placeholder="e.g., Buy a new iPhone 15 Pro for ₹1,35,000">
+                        <button id="scenario-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Analyze Impact</button>
+                    </div>
+                    <div id="scenario-result" class="mt-4 p-4 bg-gray-800 border border-blue-400 rounded-lg text-blue-200 hidden">
+                        <!-- Analysis result will be shown here -->
+                    </div>
+                </div>
+
+                <!-- Autonomous Actions Feed -->
+                <div class="glass-card rounded-xl p-6 shadow-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-200">Recent Autonomous Actions</h3>
+                    <ul id="actions-feed" class="space-y-4">
+                       <!-- Actions will be dynamically inserted here -->
+                    </ul>
+                </div>
+
+            </main>
+        </div>
+    </div>
+    
+    <!-- Details Modal -->
+    <div id="details-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div id="modal-card" class="glass-card rounded-xl p-6 shadow-lg w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 id="modal-title" class="text-xl font-semibold text-white">Details</h3>
+                <button id="modal-close-btn" class="text-gray-400 hover:text-white text-3xl leading-none">&times;</button>
+            </div>
+            <div id="modal-content" class="text-gray-300 max-h-[60vh] overflow-y-auto">
+                <!-- Modal content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const goals = [
+                { name: 'Trip to Japan', current: 265000, target: 415000, icon: '✈️' },
+                { name: 'Downpayment for a Car', current: 700000, target: 825000, icon: '🚗' },
+                { name: 'Emergency Fund', current: 1225000, target: 1250000, icon: '🛡️' }
+            ];
+
+            const actions = [
+                { text: 'Negotiated a <strong>₹1250 discount</strong> on your internet bill with a provider chatbot.', icon: '💬', time: '2h ago' },
+                { text: 'Detected and cancelled unused subscription: <strong>Streaming Service B (-₹999/mo)</strong>.', icon: '✂️', time: '1d ago' },
+                { text: 'Transferred <strong>₹475</strong> to your "Trip to Japan" goal from surplus cash.', icon: '💰', time: '2d ago' },
+                { text: 'Made a micro-payment of <strong>₹2000</strong> to your credit card to optimize utilization ratio.', icon: '💳', time: '3d ago' },
+                { text: 'Tagged <strong>3 expenses</strong> as potential tax deductions for your review.', icon: '🧾', time: '4d ago' },
+            ];
+            
+            // Render Goals
+            const goalsContainer = document.getElementById('goals-container');
+            goals.forEach((goal, index) => {
+                const percentage = Math.round((goal.current / goal.target) * 100);
+                const formatter = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0 });
+                const goalElement = `
+                    <div class="interactive-card cursor-pointer p-2 rounded-lg" data-modal-type="goal" data-goal-index="${index}">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-medium">${goal.icon} ${goal.name}</span>
+                            <span class="text-sm font-semibold text-gray-300">${formatter.format(goal.current)} / ${formatter.format(goal.target)}</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-4">
+                            <div class="bg-gradient-to-r from-green-400 to-blue-500 h-4 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+                goalsContainer.innerHTML += goalElement;
+            });
+
+            // Render Actions
+            const actionsFeed = document.getElementById('actions-feed');
+            actions.forEach((action, index) => {
+                const actionElement = `
+                    <li class="flex items-start space-x-4 p-2 rounded-lg cursor-pointer interactive-card" data-modal-type="action" data-action-index="${index}">
+                        <div class="flex-shrink-0 w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center text-xl">${action.icon}</div>
+                        <div>
+                            <p class="text-gray-300">${action.text}</p>
+                            <p class="text-sm text-gray-500">${action.time}</p>
+                        </div>
+                    </li>
+                `;
+                actionsFeed.innerHTML += actionElement;
+            });
+
+            // Dropdown Logic
+            const notificationsBtn = document.getElementById('notifications-btn');
+            const notificationsDropdown = document.getElementById('notifications-dropdown');
+            const avatarBtn = document.getElementById('avatar-btn');
+            const accountDropdown = document.getElementById('account-dropdown');
+
+            const setupDropdown = (btn, dropdown) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    // Close other dropdowns
+                    if (dropdown.id === 'notifications-dropdown') accountDropdown.classList.add('hidden');
+                    else notificationsDropdown.classList.add('hidden');
+                    // Toggle current dropdown
+                    dropdown.classList.toggle('hidden');
+                });
+            };
+
+            setupDropdown(notificationsBtn, notificationsDropdown);
+            setupDropdown(avatarBtn, accountDropdown);
+
+            window.addEventListener('click', () => {
+                notificationsDropdown.classList.add('hidden');
+                accountDropdown.classList.add('hidden');
+            });
+
+            // What-If Scenario Logic
+            const scenarioBtn = document.getElementById('scenario-btn');
+            const scenarioInput = document.getElementById('scenario-input');
+            const scenarioResult = document.getElementById('scenario-result');
+
+            scenarioBtn.addEventListener('click', () => {
+                if (!scenarioInput.value) {
+                    scenarioResult.innerHTML = '<p><strong>Analysis:</strong> Please enter a potential purchase.</p>';
+                    scenarioResult.classList.remove('hidden');
+                    return;
+                }
+                scenarioResult.innerHTML = '<p><strong>Analyzing...</strong> FinTwin is running simulations.</p>';
+                scenarioResult.classList.remove('hidden');
+                setTimeout(() => {
+                    const randomDelay = Math.floor(Math.random() * 3) + 2;
+                    scenarioResult.innerHTML = `
+                        <p><strong>FinTwin's Analysis:</strong></p>
+                        <p>Making this purchase would likely delay your "<strong>Trip to Japan</strong>" goal by approximately <strong>${randomDelay} weeks</strong> based on your current savings rate.</p>`;
+                }, 1500);
+            });
+
+            // Modal Logic
+            const detailsModal = document.getElementById('details-modal');
+            const modalCard = document.getElementById('modal-card');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            const openModal = (title, content) => {
+                modalTitle.innerText = title;
+                modalContent.innerHTML = content;
+                detailsModal.classList.remove('hidden');
+            };
+
+            const closeModal = () => detailsModal.classList.add('hidden');
+            
+            modalCloseBtn.addEventListener('click', closeModal);
+            detailsModal.addEventListener('click', (e) => {
+                if (e.target === detailsModal) closeModal();
+            });
+
+            document.querySelectorAll('.interactive-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const type = card.dataset.modalType;
+                    let title = 'Details';
+                    let content = 'No details available.';
+
+                    switch (type) {
+                        case 'net-worth':
+                            title = 'Net Worth Breakdown';
+                            content = `<ul class="space-y-2">
+                                <li><strong>Investments:</strong> ₹45,00,000</li>
+                                <li><strong>Savings Accounts:</strong> ₹15,00,000</li>
+                                <li><strong>Real Estate (Est.):</strong> ₹30,00,000</li>
+                                <li class="border-t border-gray-600 pt-2 mt-2"><strong>Liabilities (Loans):</strong> -₹26,50,000</li>
+                                </ul>`;
+                            break;
+                        case 'savings':
+                            title = 'Autonomous Savings Breakdown';
+                            content = `<p>FinTwin achieved these savings for you this month by:</p>
+                                <ul class="list-disc list-inside space-y-2 mt-2">
+                                <li><strong>Bill Renegotiation:</strong> ₹2,150</li>
+                                <li><strong>Subscription Cancellation:</strong> ₹1,499</li>
+                                <li><strong>Automated Micro-Savings:</strong> ₹44,651</li>
+                                </ul>`;
+                            break;
+                        case 'credit':
+                            title = 'Credit Score Factors';
+                            content = `<p>Your score increased due to:</p>
+                                <ul class="list-disc list-inside space-y-2 mt-2">
+                                <li><strong>Payment History:</strong> 100% (Excellent)</li>
+                                <li><strong>Credit Utilization:</strong> 15% (Optimized by FinTwin)</li>
+                                <li><strong>Length of Credit History:</strong> 8 years (Good)</li>
+                                </ul>`;
+                            break;
+                        case 'goal':
+                            const goal = goals[card.dataset.goalIndex];
+                            title = `Goal: ${goal.name}`;
+                            content = `<p>Details about your goal...</p>
+                                       <p class="mt-2"><strong>Target:</strong> ${new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(goal.target)}</p>
+                                       <p><strong>Contributions this month:</strong> ₹${(Math.random() * 20000 + 5000).toFixed(0)}</p>`;
+                            break;
+                         case 'action':
+                            const action = actions[card.dataset.actionIndex];
+                            title = `Action Details`;
+                            content = `<p>${action.text}</p>
+                                       <p class="text-sm text-gray-400 mt-2">This action was performed automatically based on your financial philosophy to minimize unnecessary spending. No action is required from you.</p>`;
+                            break;
+                    }
+                    openModal(title, content);
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
